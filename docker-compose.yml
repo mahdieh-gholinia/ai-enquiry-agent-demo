@@ -1,0 +1,11 @@
+services:
+  agent:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_URL: sqlite:///./agent_demo.db
+      CONFIDENCE_THRESHOLD: "0.45"
+      FOLLOW_UP_HOURS: "24"
+      # LLM rephrasing is off by default; the demo needs no API keys.
+      LLM_PROVIDER: "none"
